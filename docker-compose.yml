@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: men-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    # This line tells Docker to pull variables from your file
+    env_file:
+      - .env 
+
+networks:
+  default:
+    name: men-app-network
