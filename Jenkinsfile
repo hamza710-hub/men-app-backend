@@ -1,5 +1,11 @@
 pipeline {
     agent any
+
+    environment {
+        // This pulls the secret from Jenkins and makes it an environment variable
+        MONGO_URI = credentials('MONGO_URI')
+    }
+    
     stages {
         stage('Clean & Build') {
             steps {
