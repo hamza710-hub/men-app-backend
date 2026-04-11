@@ -2,19 +2,16 @@ version: '3.8'
 
 services:
   backend:
-    build: 
-      context: 
-       environment:
-      - MONGO_URI=${MONGO_URI}
-      - PORT=5000.
+    build:
+      context: .
       dockerfile: Dockerfile
     container_name: men-backend
     restart: always
     ports:
       - "5000:5000"
-    # This line tells Docker to pull variables from your file
-    env_file:
-      - .env 
+    environment:
+      - MONGO_URI=${MONGO_URI}
+      - PORT=5000
 
 networks:
   default:
